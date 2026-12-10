@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Probe Failure on Tumor DNA Methylation Arrays Tracks Copy-Number Loss: Raw-Signal Imputation, and When Not to Impute"
+authors:
+  - family-names: Buaka
+    given-names: Selorm
+    affiliation: "Applied Statistics and Research Methods, University of Northern Colorado"
+    orcid: "https://orcid.org/0009-0005-3991-4859"
+date-released: 2026-12-10
+url: "https://github.com/SelormB/methylation-probe-failure"
+repository-code: "https://github.com/SelormB/methylation-probe-failure"
+keywords:
+  - DNA methylation
+  - missing not at random
+  - copy number
+  - hidden Markov model
+  - imputation
+  - TCGA

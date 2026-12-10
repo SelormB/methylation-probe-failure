@@ -1,0 +1,20 @@
+== TCGA-HNSC: with missingness emission (MNAR)
+EM iterations per tumor chunk [40, 40, 40], time 1434s
+        state  median probes/tumor  median missing rate  tumors (>200 probes)  log OR vs neutral
+    deep loss              33.0008               0.1727                   111             3.7538
+         loss           74717.1953               0.0138                   519             1.0510
+      neutral          189779.7031               0.0049                   519             0.0000
+         gain          116898.3047               0.0026                   519            -0.6344
+amplification           13404.5713               0.0007                   486            -1.9763
+Validation vs SNP6 copy number: loss sensitivity 0.765, specificity 0.849; gain sensitivity 0.879; per-tumor correlation of posterior intensity shift with SNP6 log2 ratio: median 0.577 (IQR 0.343-0.719)
+
+== TCGA-HNSC: without missingness emission (ablation)
+EM iterations per tumor chunk [40, 40, 40], time 1430s
+        state  median probes/tumor  median missing rate  tumors (>200 probes)  log OR vs neutral
+    deep loss              31.0000               0.1043                   105             3.1200
+         loss           77158.9453               0.0123                   519             0.8820
+      neutral          190065.2969               0.0051                   519             0.0000
+         gain          114706.2734               0.0028                   519            -0.5911
+amplification           12885.4463               0.0009                   486            -1.7642
+Validation vs SNP6 copy number: loss sensitivity 0.785, specificity 0.844; gain sensitivity 0.876; per-tumor correlation of posterior intensity shift with SNP6 log2 ratio: median 0.580 (IQR 0.347-0.723)
+

@@ -1,0 +1,52 @@
+12:26:24 TCGA-HNSC: 519 tumors x 408959 probes; real missing 0.990%
+12:26:29 masked 5,295,883 observed values (2.50% of cells) for validation
+12:26:32 fitting proposed model (with copy-number state)
+12:28:06 fitting ablation (no copy-number state)
+== TCGA-HNSC: stage 2 imputation
+tumors 519, probes 408959, real missing 0.990%
+masked for validation: 5,295,883 cells (lowest-5% intensity, p = 0.5)
+copy-number shift gamma (M-value; rows type II, type I; cols deep loss, loss, neutral, gain, amplification):
+[[-0.008  0.045  0.012 -0.039 -0.062]
+ [-0.163 -0.028 -0.002  0.005  0.145]]
+
+Masked-value validation (beta scale):
+                       method   rmse    mae    bias  mae_deep loss  bias_deep loss  mae_loss  bias_loss  mae_neutral  bias_neutral  mae_gain  bias_gain  mae_amplification  bias_amplification
+                   probe mean 0.1200 0.0694  0.0185         0.0889          0.0214    0.0680     0.0129       0.0668        0.0172    0.0726     0.0249             0.0859              0.0369
+             k-nearest tumors 0.1022 0.0593  0.0186         0.0765          0.0174    0.0570     0.0129       0.0571        0.0179    0.0628     0.0242             0.0755              0.0361
+            neighbouring CpGs 0.1865 0.1101 -0.0096         0.1162          0.0002    0.1076    -0.0129       0.1095       -0.0118    0.1124    -0.0050             0.1187              0.0116
+                raw IDAT beta 0.0980 0.0767 -0.0396         0.0652         -0.0301    0.0759    -0.0391       0.0767       -0.0399    0.0785    -0.0411             0.0733             -0.0314
+     proposed, no copy number 0.0653 0.0412  0.0168         0.0467          0.0229    0.0406     0.0147       0.0400        0.0157    0.0429     0.0194             0.0480              0.0288
+proposed (copy number + IDAT) 0.0653 0.0412  0.0170         0.0467          0.0223    0.0411     0.0161       0.0401        0.0161    0.0426     0.0179             0.0473              0.0269
+
+Real missing values, downstream:
+  missing rate in loss regions: median 1.535%
+  loss-minus-neutral mean beta, complete case: median +0.0122; with imputation: median +0.0141; median per-tumor change +0.0004 (IQR -0.0002 to +0.0020)
+  CDKN2A (chr9:21.97-22.00 Mb, 5 probes): tumors with loss there 161 of 519; missing share in those tumors 9.07% vs others 0.73%
+  CDKN2A mean beta in loss tumors: complete case 0.1631, imputed 0.1699
+12:31:49 done
+12:31:53 TCGA-LUSC: 368 tumors x 408055 probes; real missing 1.460%
+12:31:57 masked 3,730,896 observed values (2.48% of cells) for validation
+12:31:59 fitting proposed model (with copy-number state)
+12:33:01 fitting ablation (no copy-number state)
+== TCGA-LUSC: stage 2 imputation
+tumors 368, probes 408055, real missing 1.460%
+masked for validation: 3,730,896 cells (lowest-5% intensity, p = 0.5)
+copy-number shift gamma (M-value; rows type II, type I; cols deep loss, loss, neutral, gain, amplification):
+[[-0.122  0.045  0.003 -0.031 -0.019]
+ [-0.15  -0.006 -0.009 -0.003  0.138]]
+
+Masked-value validation (beta scale):
+                       method   rmse    mae    bias  mae_deep loss  bias_deep loss  mae_loss  bias_loss  mae_neutral  bias_neutral  mae_gain  bias_gain  mae_amplification  bias_amplification
+                   probe mean 0.1247 0.0707  0.0224         0.0989          0.0394    0.0698     0.0176       0.0679        0.0210    0.0728     0.0282             0.0808              0.0317
+             k-nearest tumors 0.1080 0.0616  0.0212         0.0828          0.0288    0.0597     0.0173       0.0592        0.0200    0.0648     0.0261             0.0724              0.0305
+            neighbouring CpGs 0.1838 0.1081 -0.0064         0.1220          0.0105    0.1066    -0.0088       0.1072       -0.0085    0.1096    -0.0026             0.1116              0.0038
+                raw IDAT beta 0.0873 0.0718 -0.0287         0.0607         -0.0104    0.0699    -0.0264       0.0720       -0.0297    0.0740    -0.0305             0.0786             -0.0349
+     proposed, no copy number 0.0583 0.0371  0.0161         0.0455          0.0257    0.0371     0.0163       0.0361        0.0152    0.0376     0.0166             0.0404              0.0161
+proposed (copy number + IDAT) 0.0583 0.0371  0.0162         0.0445          0.0221    0.0375     0.0175       0.0362        0.0153    0.0373     0.0156             0.0403              0.0159
+
+Real missing values, downstream:
+  missing rate in loss regions: median 1.412%
+  loss-minus-neutral mean beta, complete case: median +0.0162; with imputation: median +0.0182; median per-tumor change +0.0005 (IQR -0.0001 to +0.0024)
+  CDKN2A (chr9:21.97-22.00 Mb, 5 probes): tumors with loss there 98 of 368; missing share in those tumors 14.29% vs others 1.85%
+  CDKN2A mean beta in loss tumors: complete case 0.1701, imputed 0.1902
+12:36:04 done

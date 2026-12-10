@@ -1,0 +1,58 @@
+env ok, torch 2.15.0+cu132
+TCGA-HNSC: 522 primary tumors with beta + both IDATs + copy number
+FAILED /anvil/scratch/x-sbuaka/methyl_mnar/data/TCGA-HNSC/files/TCGA-BA-5558.grn.idat GDC request failed after 6 tries: https://api.gdc.cancer.gov/data/94d5a2d2-fc9f-48c7-9e66-37cf2ed8671b (Remote end closed connection without response)
+FAILED /anvil/scratch/x-sbuaka/methyl_mnar/data/TCGA-HNSC/files/TCGA-BA-6869.red.idat GDC request failed after 6 tries: https://api.gdc.cancer.gov/data/7db028d0-6b1b-4e2a-8158-021dd6c0ef8b (Remote end closed connection without response)
+  200/2088 files
+FAILED /anvil/scratch/x-sbuaka/methyl_mnar/data/TCGA-HNSC/files/TCGA-BB-4227.seg.txt GDC request failed after 6 tries: https://api.gdc.cancer.gov/data/0ac82ecf-4f84-4f4c-a70f-4b8561006fb3 (Remote end closed connection without response)
+  400/2088 files
+  600/2088 files
+  800/2088 files
+  1000/2088 files
+  1200/2088 files
+  1400/2088 files
+  1600/2088 files
+  1800/2088 files
+  2000/2088 files
+TCGA-HNSC: complete tumors 519, failed files 3, clinical cases 528
+TCGA-LUSC: 369 primary tumors with beta + both IDATs + copy number
+  200/1476 files
+FAILED /anvil/scratch/x-sbuaka/methyl_mnar/data/TCGA-LUSC/files/TCGA-22-5471.beta.txt GDC request failed after 6 tries: https://api.gdc.cancer.gov/data/12336114-f839-4027-be11-5baeb1f8264e (Remote end closed connection without response)
+  400/1476 files
+  600/1476 files
+  800/1476 files
+  1000/1476 files
+  1200/1476 files
+  1400/1476 files
+TCGA-LUSC: complete tumors 368, failed files 1, clinical cases 504
+TCGA-HNSC: 519 tumors x 445106 probes (type I 122634, type II 322472)
+  parser check TCGA-4P-AA8J: corr(IDAT beta, GDC beta) = 0.995, missing beta 9.99%
+  parser check TCGA-BA-4074: corr(IDAT beta, GDC beta) = 0.988, missing beta 9.93%
+  parser check TCGA-BA-4075: corr(IDAT beta, GDC beta) = 0.997, missing beta 9.21%
+  parser check TCGA-BA-4076: corr(IDAT beta, GDC beta) = 0.992, missing beta 8.32%
+  parser check TCGA-BA-4077: corr(IDAT beta, GDC beta) = 0.993, missing beta 8.49%
+  built 50/519
+  built 100/519
+  built 150/519
+  built 200/519
+  built 250/519
+  built 300/519
+  built 350/519
+  built 400/519
+  built 450/519
+  built 500/519
+TCGA-HNSC: arrays written to /anvil/scratch/x-sbuaka/methyl_mnar/data/TCGA-HNSC/arrays; usable tumors 519/519
+TCGA-LUSC: 368 tumors x 445106 probes (type I 122634, type II 322472)
+  parser check TCGA-18-3417: corr(IDAT beta, GDC beta) = 0.988, missing beta 9.14%
+  parser check TCGA-18-4721: corr(IDAT beta, GDC beta) = 0.990, missing beta 9.63%
+  parser check TCGA-18-5592: corr(IDAT beta, GDC beta) = 0.992, missing beta 8.76%
+  parser check TCGA-18-5595: corr(IDAT beta, GDC beta) = 0.988, missing beta 8.81%
+  parser check TCGA-21-5782: corr(IDAT beta, GDC beta) = 0.991, missing beta 9.43%
+  built 50/368
+  built 100/368
+  built 150/368
+  built 200/368
+  built 250/368
+  built 300/368
+  built 350/368
+TCGA-LUSC: arrays written to /anvil/scratch/x-sbuaka/methyl_mnar/data/TCGA-LUSC/arrays; usable tumors 368/368
+31G	/anvil/scratch/x-sbuaka/methyl_mnar/data

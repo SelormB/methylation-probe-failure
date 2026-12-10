@@ -1,0 +1,32 @@
+TCGA-HNSC state deep loss: tumors 106, median probes 33, median missing 0.1772
+TCGA-HNSC state loss: tumors 519, median probes 68563, median missing 0.0140
+TCGA-HNSC state neutral: tumors 519, median probes 187108, median missing 0.0049
+TCGA-HNSC state gain: tumors 519, median probes 121559, median missing 0.0026
+TCGA-HNSC state amplification: tumors 488, median probes 14606, median missing 0.0007
+TCGA-HNSC: missing by SNP6 vigintile from 0.0286 (most deleted, median log2 -0.49) to 0.0049 (most gained, +0.50); tumors 519, probes 408959, overall missing 0.0099
+TCGA-LUSC state deep loss: tumors 95, median probes 28, median missing 0.0763
+TCGA-LUSC state loss: tumors 368, median probes 88582, median missing 0.0131
+TCGA-LUSC state neutral: tumors 368, median probes 164972, median missing 0.0056
+TCGA-LUSC state gain: tumors 368, median probes 127908, median missing 0.0030
+TCGA-LUSC state amplification: tumors 359, median probes 21228, median missing 0.0009
+TCGA-LUSC: missing by SNP6 vigintile from 0.0330 (most deleted, median log2 -0.50) to 0.0063 (most gained, +0.61); tumors 368, probes 408055, overall missing 0.0146
+TCGA-HNSC masked validation probe mean: MAE 0.0694, RMSE 0.1200, bias +0.0185, MAE loss 0.0684, MAE neutral 0.0670
+TCGA-HNSC masked validation k-nearest tumors: MAE 0.0593, RMSE 0.1022, bias +0.0186, MAE loss 0.0573, MAE neutral 0.0573
+TCGA-HNSC masked validation neighbouring CpGs: MAE 0.1101, RMSE 0.1865, bias -0.0096, MAE loss 0.1079, MAE neutral 0.1096
+TCGA-HNSC masked validation raw IDAT beta: MAE 0.0767, RMSE 0.0980, bias -0.0396, MAE loss 0.0755, MAE neutral 0.0756
+TCGA-HNSC masked validation proposed, no copy number: MAE 0.0412, RMSE 0.0653, bias +0.0168, MAE loss 0.0406, MAE neutral 0.0398
+TCGA-HNSC masked validation proposed (copy number + IDAT): MAE 0.0413, RMSE 0.0653, bias +0.0170, MAE loss 0.0411, MAE neutral 0.0399
+TCGA-HNSC: proposed MAE 0.0413 vs best standard 0.0593 (30% lower)
+TCGA-LUSC masked validation probe mean: MAE 0.0707, RMSE 0.1247, bias +0.0224, MAE loss 0.0703, MAE neutral 0.0680
+TCGA-LUSC masked validation k-nearest tumors: MAE 0.0616, RMSE 0.1080, bias +0.0212, MAE loss 0.0601, MAE neutral 0.0592
+TCGA-LUSC masked validation neighbouring CpGs: MAE 0.1081, RMSE 0.1838, bias -0.0064, MAE loss 0.1069, MAE neutral 0.1071
+TCGA-LUSC masked validation raw IDAT beta: MAE 0.0718, RMSE 0.0873, bias -0.0287, MAE loss 0.0699, MAE neutral 0.0716
+TCGA-LUSC masked validation proposed, no copy number: MAE 0.0371, RMSE 0.0583, bias +0.0161, MAE loss 0.0373, MAE neutral 0.0361
+TCGA-LUSC masked validation proposed (copy number + IDAT): MAE 0.0372, RMSE 0.0583, bias +0.0162, MAE loss 0.0376, MAE neutral 0.0362
+TCGA-LUSC: proposed MAE 0.0372 vs best standard 0.0616 (40% lower)
+TCGA-HNSC CDKN2A: loss tumors 153 of 519; mean missing 0.0928 vs 0.0082; ratio 11.3
+TCGA-HNSC CDKN2A loss tumors: complete case 0.1629, imputed 0.1698; per-tumor change median +0.0000, 90th pct +0.0293, max +0.0987; tumors changed by >0.05: 5
+TCGA-HNSC loss-minus-neutral mean beta: complete case median +0.0128, imputed +0.0142; loss-region missing median 0.0154
+TCGA-LUSC CDKN2A: loss tumors 94 of 368; mean missing 0.1468 vs 0.0190; ratio 7.7
+TCGA-LUSC CDKN2A loss tumors: complete case 0.1696, imputed 0.1899; per-tumor change median +0.0000, 90th pct +0.0665, max +0.1337; tumors changed by >0.05: 15
+TCGA-LUSC loss-minus-neutral mean beta: complete case median +0.0141, imputed +0.0165; loss-region missing median 0.0142

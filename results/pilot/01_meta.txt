@@ -1,0 +1,255 @@
+
+########################################################################
+# TCGA-HNSC
+########################################################################
+
+== DNA methylation files (all platforms)
+  [platform]
+    illumina human methylation 450                                 1740
+  [data_type]
+    Masked Intensities                                             1160
+    Methylation Beta Value                                         580
+  [access]
+    open                                                           1740
+
+== 450K 'Masked Intensities': access and sample type
+  [cases.samples.sample_type]
+    primary tumor                                                  1056
+    solid tissue normal                                            100
+    metastatic                                                     4
+  [access]
+    open                                                           1160
+
+== 450K 'Methylation Beta Value': access and sample type
+  [cases.samples.sample_type]
+    primary tumor                                                  528
+    solid tissue normal                                            50
+    metastatic                                                     2
+  [access]
+    open                                                           580
+
+== Copy-number files
+  [data_type]
+    Copy Number Segment                                            1654
+    Gene Level Copy Number                                         1572
+    Raw Intensities                                                1114
+    Masked Copy Number Segment                                     1092
+    Allele-specific Copy Number Segment                            1055
+    Intermediate Analysis Archive                                  562
+  [access]
+    open                                                           5373
+    controlled                                                     1676
+
+== Patients with primary-tumor 450K betas: 528; masked CN segments: 522; both: 522
+
+== Treatment / stage / vital status (GDC clinical)
+  [diagnoses.treatments.therapeutic_agents]
+    cisplatin                                                      103
+    carboplatin                                                    62
+    paclitaxel                                                     47
+    cetuximab                                                      35
+    docetaxel                                                      14
+    fluorouracil                                                   8
+    panitumumab                                                    6
+    unknown                                                        5
+    capecitabine                                                   4
+    methotrexate                                                   4
+    pemetrexed disodium                                            3
+    gemcitabine                                                    2
+    gossypol                                                       1
+    oxaliplatin                                                    2
+    antineoplastic vaccine                                         1
+    bevacizumab                                                    1
+    cixutumumab                                                    1
+    clinical trial agent                                           1
+    cyclophosphamide                                               1
+    doxorubicin                                                    1
+    eribulin                                                       1
+    everolimus                                                     1
+    gefitinib                                                      1
+    goserelin acetate                                              1
+    irinotecan                                                     1
+    irinotecan hydrochloride                                       1
+    lapatinib                                                      1
+    leucovorin                                                     1
+    pemetrexed                                                     1
+    prednisone                                                     1
+    rigosertib                                                     1
+    rituximab                                                      1
+    sonolisib                                                      1
+    vincristine                                                    1
+    vorinostat                                                     1
+    zoledronic acid                                                1
+    _missing                                                       351
+  [diagnoses.ajcc_pathologic_stage]
+    stage iva                                                      258
+    stage iii                                                      82
+    stage ii                                                       75
+    stage i                                                        33
+    stage ivb                                                      12
+    stage 0                                                        1
+    stage iv                                                       1
+    stage ivc                                                      1
+    _missing                                                       74
+  [diagnoses.treatments.treatment_or_therapy]
+    yes                                                            400
+    no                                                             362
+    unknown                                                        36
+    _missing                                                       41
+  [diagnoses.treatments.treatment_type]
+    pharmaceutical therapy, nos                                    387
+    radiation therapy, nos                                         337
+    radiation, external beam                                       293
+    chemotherapy                                                   187
+    surgery, nos                                                   225
+    targeted molecular therapy                                     7
+    immunotherapy (including vaccines)                             6
+    not reported                                                   6
+    radiation, cyberknife                                          2
+    ancillary treatment                                            1
+    radiation, implants                                            1
+    radiation, stereotactic/gamma knife/srs                        1
+    _missing                                                       41
+  [demographic.vital_status]
+    alive                                                          304
+    dead                                                           224
+
+== Patient-level counts (GDC harmonized clinical)
+  cases                            528
+  treatment recorded (yes/no)      478
+  radiation                        350
+  radiation + any chemo            200
+  radiation + cisplatin            100
+  radiation only                   150
+  dead                             224
+
+########################################################################
+# TCGA-LUSC
+########################################################################
+
+== DNA methylation files (all platforms)
+  [platform]
+    illumina human methylation 450                                 1236
+    illumina human methylation 27                                  483
+  [data_type]
+    Masked Intensities                                             1146
+    Methylation Beta Value                                         573
+  [access]
+    open                                                           1719
+
+== 450K 'Masked Intensities': access and sample type
+  [cases.samples.sample_type]
+    primary tumor                                                  740
+    solid tissue normal                                            84
+  [access]
+    open                                                           824
+
+== 450K 'Methylation Beta Value': access and sample type
+  [cases.samples.sample_type]
+    primary tumor                                                  370
+    solid tissue normal                                            42
+  [access]
+    open                                                           412
+
+== Copy-number files
+  [data_type]
+    Gene Level Copy Number                                         1573
+    Copy Number Segment                                            1362
+    Raw Intensities                                                1087
+    Allele-specific Copy Number Segment                            1075
+    Masked Copy Number Segment                                     1059
+    Intermediate Analysis Archive                                  303
+  [access]
+    open                                                           5069
+    controlled                                                     1390
+
+== Patients with primary-tumor 450K betas: 370; masked CN segments: 503; both: 369
+
+== Treatment / stage / vital status (GDC clinical)
+  [diagnoses.treatments.therapeutic_agents]
+    cisplatin                                                      76
+    carboplatin                                                    59
+    docetaxel                                                      33
+    paclitaxel                                                     28
+    vinorelbine tartrate                                           24
+    gemcitabine                                                    22
+    vinorelbine                                                    21
+    etoposide                                                      14
+    gemcitabine hydrochloride                                      14
+    clinical trial                                                 4
+    erlotinib hydrochloride                                        5
+    pemetrexed disodium                                            5
+    cetuximab                                                      2
+    unknown                                                        3
+    vincristine                                                    3
+    cyclophosphamide                                               2
+    erlotinib                                                      2
+    irinotecan                                                     1
+    pemetrexed                                                     2
+    zoledronic acid                                                2
+    akt inhibitor mk2206                                           1
+    bcg solution                                                   1
+    birinapant                                                     1
+    cladribine                                                     1
+    doxorubicin                                                    1
+    doxorubicin hydrochloride                                      1
+    gefitinib                                                      1
+    lomustine                                                      1
+    mage-a3 peptide vaccine                                        1
+    nab-paclitaxel                                                 1
+    oxaliplatin                                                    1
+    pelareorep                                                     1
+    pentostatin                                                    1
+    plicamycin                                                     1
+    ras inhibitor                                                  1
+    recombinant prame protein plus as15 adjuvant gsk2302025a       1
+    selumetinib                                                    1
+    tamoxifen                                                      1
+    temozolomide                                                   1
+    topotecan                                                      1
+    _missing                                                       365
+  [diagnoses.ajcc_pathologic_stage]
+    stage ib                                                       153
+    stage iib                                                      96
+    stage ia                                                       90
+    stage iia                                                      66
+    stage iiia                                                     64
+    stage iiib                                                     19
+    stage iv                                                       8
+    stage i                                                        5
+    stage ii                                                       5
+    stage iii                                                      5
+    stage iva                                                      1
+    _missing                                                       4
+  [diagnoses.treatments.treatment_or_therapy]
+    no                                                             389
+    yes                                                            221
+    unknown                                                        79
+    _missing                                                       41
+  [diagnoses.treatments.treatment_type]
+    radiation therapy, nos                                         441
+    pharmaceutical therapy, nos                                    390
+    chemotherapy                                                   142
+    surgery, nos                                                   139
+    radiation, external beam                                       57
+    immunotherapy (including vaccines)                             4
+    ancillary treatment                                            1
+    hormone therapy                                                1
+    radiation, internal                                            1
+    radiation, stereotactic/gamma knife/srs                        1
+    targeted molecular therapy                                     1
+    _missing                                                       41
+  [demographic.vital_status]
+    alive                                                          284
+    dead                                                           220
+
+== Patient-level counts (GDC harmonized clinical)
+  cases                            504
+  treatment recorded (yes/no)      421
+  radiation                        105
+  radiation + any chemo            68
+  radiation + cisplatin            24
+  radiation only                   37
+  dead                             220
+
+DONE

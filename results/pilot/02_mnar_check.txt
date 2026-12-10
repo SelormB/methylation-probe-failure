@@ -1,0 +1,33 @@
+TCGA-HNSC: betas 528, CN segments 522, both 522
+Using 120 patients (set.seed equivalent: numpy seed 100)
+  downloaded 50/240
+  downloaded 100/240
+  downloaded 150/240
+  downloaded 200/240
+Patients with both files downloaded: 120
+Probes analysed: 408934 (dropped 36172 missing in >=50% of tumors)
+Overall missing rate (sample-specific probes): 0.9874%
+  deep deletion (<-1.0)    tumors=  11  probes/tumor=       7  missing rate median=7.9890% mean=9.3615%
+  deletion (-1.0,-0.3)     tumors=  97  probes/tumor=   28096  missing rate median=1.7884% mean=2.1958%
+  neutral (-0.1,0.1)       tumors= 120  probes/tumor=  225230  missing rate median=0.4361% mean=0.9011%
+  gain (0.3,1.0)           tumors= 107  probes/tumor=   22990  missing rate median=0.2068% mean=0.5129%
+  amplification (>1.0)     tumors=  72  probes/tumor=     692  missing rate median=0.0000% mean=0.1330%
+
+Paired within-tumor comparisons:
+  deep deletion vs neutral: n=11, tumors with higher missingness in first group = 100.0%, mean diff = 8.8368% (95% CI 6.1921%, 11.7461%), rate ratio = 17.84
+  deletion vs neutral: n=97, tumors with higher missingness in first group = 96.9%, mean diff = 1.2318% (95% CI 1.0467%, 1.4201%), rate ratio = 2.28
+  gain vs neutral (control): n=107, tumors with higher missingness in first group = 4.7%, mean diff = -0.4136% (95% CI -0.5167%, -0.3248%), rate ratio = 0.55
+
+Pooled missing rate by copy-number (segment mean) decile:
+  [-5.47, -0.28]  probes=   4742063  missing=2.3206%
+  [-0.28, -0.10]  probes=   4741301  missing=1.0613%
+  [-0.10, -0.03]  probes=   4761427  missing=1.0145%
+  [-0.03, -0.00]  probes=   4746437  missing=0.9322%
+  [-0.00, +0.01]  probes=   4777022  missing=0.8058%
+  [+0.01, +0.04]  probes=   4764564  missing=0.9419%
+  [+0.04, +0.07]  probes=   4765001  missing=0.8221%
+  [+0.07, +0.11]  probes=   4748674  missing=0.8261%
+  [+0.11, +0.23]  probes=   4743513  missing=0.6680%
+  [+0.23, +3.14]  probes=   4737010  missing=0.6376%
+
+Read: a clear rise in missingness with deletion (and no rise with gain) supports the MNAR premise.

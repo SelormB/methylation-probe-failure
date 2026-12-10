@@ -1,0 +1,151 @@
+\documentclass[12pt]{article}
+\usepackage{mathptmx}
+\usepackage{setspace}\onehalfspacing
+\usepackage{etoolbox}\AtBeginEnvironment{table}{\singlespacing}\AtBeginEnvironment{figure}{\singlespacing}
+\usepackage[T1]{fontenc}\usepackage{listings}
+\usepackage{enumitem}\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,frame=single,showstringspaces=false}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font={small,singlespacing},labelfont=bf}
+\setlength{\parskip}{3pt}\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+
+\title{Probe Failure on Tumor DNA Methylation Arrays Tracks Copy-Number Loss:\\
+Raw-Signal Imputation, and When Not to Impute}
+\author{Selorm Buaka\\[2pt]
+\small Applied Statistics and Research Methods, University of Northern Colorado\\
+\small ORCID 0009-0005-3991-4859}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Processed Illumina 450K methylation data from The Cancer Genome Atlas (TCGA) contain missing values where a probe's signal could not be distinguished from background. We asked how these missing values relate to tumor copy number, whether a model of that relationship helps, and how missing values should be handled. In 519 head and neck (HNSC) and 368 lung squamous (LUSC) tumors, we fitted a GPU hidden Markov model of copy-number state along the genome from raw array intensities, with probe failure depending on the hidden state. Failure was strongly and monotonically tied to copy number in both cancers: relative to copy-neutral regions, the log odds of a missing value were $+3.77$ (HNSC) and $+2.71$ (LUSC) in deep losses, $+1.07$ and $+0.86$ in losses, $-0.61$ and $-0.63$ in gains, and $-1.94$ and $-1.87$ in amplifications. At CDKN2A (9p21), probes were missing 11.3 (HNSC) and 7.7 (LUSC) times as often in tumors with a loss there. Yet modelling this dependence did not improve copy-number calls (loss sensitivity 0.74 with the missingness term, 0.76 without) or imputation. What did help was the raw signal itself: a measurement-error imputation that shrinks each probe's raw beta value toward its cross-tumor mean, by an amount learned from probe type and intensity, had 30\% (HNSC) and 40\% (LUSC) lower error than the best standard method on hidden low-intensity values. Genome-wide, imputing the real missing values changed loss-versus-neutral methylation contrasts by about 0.002. Because the masking that produces these missing values is designed to remove signal from deleted DNA, we argue that failed probes in called deep losses should be treated as structurally missing rather than imputed.
+\end{abstract}
+
+\section{Introduction}
+The Illumina HumanMethylation450 array measures methylation at about 485,000 CpG sites through two colour channels and two probe designs \citep{bibikova2011}. TCGA profiled thousands of tumors on it, and the Genomic Data Commons \citep{grossman2016} distributes harmonized beta values processed with SeSAMe \citep{zhou2018}. SeSAMe sets a probe to missing when its signal cannot be distinguished from out-of-band background (pOOBAH). The method was motivated by artifacts in genomic deletions: where tumor DNA is lost, the array still reports a beta value, built from background and contaminating normal DNA.
+
+Missing values are therefore expected to concentrate in deleted regions, which makes them missing not at random with respect to tumor biology \citep{rubin1976,littlerubin2019}. Imputation methods for methylation arrays, including k-nearest-neighbour approaches \citep{troyanskaya2001} and methyLImp \citep{dilena2019}, have been compared under simulated missingness mechanisms \citep{dilena2020}, but to our knowledge the actual relationship between masking and copy number in tumors, and what imputation does there, has not been measured.
+
+We ask four questions:
+\begin{enumerate}
+\item[RQ1.] How strongly does probe failure depend on tumor copy number, measured with a model that does not see the SNP-array copy-number data?
+\item[RQ2.] Does modelling that dependence improve copy-number inference from the methylation array?
+\item[RQ3.] How accurately can missing beta values be recovered, and does the copy-number term help?
+\item[RQ4.] How much do missing values change downstream methylation estimates, genome-wide and at CDKN2A?
+\end{enumerate}
+
+\section{Data}
+We used open-access TCGA data from the GDC for primary tumors of HNSC \citep{tcga_hnsc2015} and LUSC \citep{tcga_lusc2012}: SeSAMe beta values, the raw intensity files (IDATs, both channels) and Affymetrix SNP6 masked copy-number segments, keeping one aliquot per patient with all four files. Four of about 3,550 downloads failed, leaving 519 HNSC and 368 LUSC tumors. Probes were restricted to autosomal CpGs without the general quality mask of \citet{zhou2017}, whose hg38 manifest also supplied positions, bead addresses and colour channels. Probes missing in half or more of tumors (fixed masking, not tumor-specific) were dropped, leaving 408,959 (HNSC) and 408,055 (LUSC) probes, with 0.99\% and 1.46\% of tumor-by-probe values missing.
+
+From each pair of IDATs we computed, per probe, the methylated and unmethylated signals $M$ and $U$ (type II: green and red at one address; type I: two addresses in the probe's channel), the total intensity $\log_2(M+U+1)$ and a raw beta value $M/(M+U+100)$. As a check on our IDAT reader, the raw and GDC beta values correlated at 0.988 to 0.997 in the first five tumors of each project. The SNP6 copy number was used only for validation.
+
+\section{Methods}
+\subsection{Copy-number hidden Markov model}
+For tumor $n$ and probe $l$ ordered along each autosome, a hidden state $S_{nl}$ takes one of five copy-number levels (deep loss, loss, neutral, gain, amplification). Given the state, the standardized total intensity $z_{nl}$ (probe median and scale across tumors removed, then tumor median) is normal with tumor- and state-specific mean and tumor-specific variance, and the missing-value indicator $r_{nl}$ is Bernoulli with probability $\pi_{nk}$. This makes probe failure depend on the hidden state, the missing-not-at-random mechanism. Transitions depend on the genomic distance $d$ to the previous probe: the state persists with probability $e^{-d/L}$ ($L=3$\,Mb) and otherwise is redrawn from tumor-specific stationary probabilities \citep{rabiner1989}. Parameters were estimated by EM \citep{dempster1977}, with states sorted by intensity after each M-step to prevent label switching. Forward--backward ran on one NVIDIA A100 for all tumors and 22 chromosomes at once. Fitting stopped when the relative change in log-likelihood fell below $10^{-6}$; all fits converged within 150 iterations (65 to 147). An ablation refitted the model without the missingness term. On a simulation with known states, the model recovered the state-specific failure probabilities (0.146, 0.027, 0.008 against true 0.150, 0.030, 0.008) with 99\% state accuracy.
+
+\subsection{Imputation}
+On the M-value scale, $m=\log_2\{b/(1-b)\}$ \citep{du2010}, the proposed imputation combines two pieces of information. The \emph{prior} is $m_{np}\sim N(\mu_p+\gamma_{t(p),s_{np}},\tau_p^2)$, with $\mu_p,\tau_p$ the probe's mean and standard deviation across tumors and $\gamma$ a shift by probe type $t$ and hidden copy-number state $s$. The \emph{measurement model} links the raw IDAT M-value $\rho_{np}$, which exists even when the GDC value is missing, to the true value: $\rho_{np}\mid m_{np}\sim N(a_c+b_c m_{np},\sigma_c^2)$, where the cell $c$ is the probe type crossed with 20 intensity bins. All parameters are estimated on observed values. The imputation is the normal--normal posterior mean of $m_{np}$, back-transformed to a beta value. It is a measurement-error correction: at low intensity the raw value is noisy and the imputation leans on the prior; at high intensity it leans on the raw value. Setting $\gamma=0$ gives the ablation without copy number.
+
+\textbf{Comparators:} the probe's mean across tumors; k-nearest tumors ($k=10$, correlation of M-values); the mean of the nearest observed CpG on each side within 1\,kb in the same tumor; and the raw IDAT beta used directly.
+
+\textbf{Masked-value validation.} True missing values are unknown, so in each tumor we hid half of the observed values in the lowest 5\% of total intensity (5.3 million values in HNSC, 3.7 million in LUSC), refitted everything without them, and compared imputations with the hidden GDC values. This mimics the intensity-driven failure mechanism, but the hidden values passed detection, so their raw signal is cleaner than that of truly failed probes and the validation favours methods that use it.
+
+\textbf{Downstream.} We imputed the real missing values with the proposed method fitted on all observed values and compared, per tumor, the loss-minus-neutral mean beta difference and the mean beta of the five CDKN2A probes (chr9:21.97--22.00\,Mb) in tumors whose hidden state there was mostly loss, against complete-case values.
+
+\section{Results}
+\subsection{Probe failure tracks copy number (RQ1)}
+Table~\ref{tab:mech} and Figure~\ref{fig:mech}a show missing rates by hidden state. Failure rose with loss and fell with gain, monotonically across all five states and in both cancers. The pattern does not depend on the model: binned by SNP6 copy number, which the model never saw, the missing rate fell from 2.9\% (HNSC) and 3.3\% (LUSC) in the most deleted 5\% of probe-tumor values to 0.5\% and 0.6\% in the most gained 5\% (Figure~\ref{fig:mech}b). Deep losses are rare (median about 30 probes per tumor, in 106 HNSC and 95 LUSC tumors) but extreme: a median of 17.6\% of their probes failed in HNSC.
+
+\begin{table}[htbp]\centering\small
+\caption{Missing rate by hidden copy-number state (converged model with the missingness term). Medians over tumors with more than 200 probes in the state.}\label{tab:mech}
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{3}{c}{HNSC (519 tumors)} & \multicolumn{3}{c}{LUSC (368 tumors)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+State & Probes/tumor & Missing & log OR & Probes/tumor & Missing & log OR\\\midrule
+Deep loss & 33 & 0.1755 & $+3.77$ & 29 & 0.0775 & $+2.71$\\
+Loss & 69,078 & 0.0140 & $+1.07$ & 88,803 & 0.0131 & $+0.86$\\
+Neutral & 186,105 & 0.0049 & 0 & 164,486 & 0.0056 & 0\\
+Gain & 121,630 & 0.0026 & $-0.61$ & 127,516 & 0.0030 & $-0.63$\\
+Amplification & 15,040 & 0.0007 & $-1.94$ & 21,467 & 0.0009 & $-1.87$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig1_mechanism.pdf}
+\caption{Probe failure and copy number. (a) Share of probes missing per tumor by hidden copy-number state (log scale). (b) Missing rate by SNP6 copy number (20 equal-count bins), which the model did not use.}\label{fig:mech}
+\end{figure}
+
+\subsection{Modelling the dependence does not improve copy-number calls (RQ2)}
+Against SNP6 segments, the model called losses with sensitivity 0.74 (HNSC) and 0.68 (LUSC), specificity 0.86 and 0.84, and gains with sensitivity 0.89 and 0.84; the per-tumor correlation between the posterior intensity shift and the SNP6 log ratio had median 0.58 (interquartile range 0.34 to 0.72) and 0.59 (0.38 to 0.74). Without the missingness term the results were the same or slightly better (loss sensitivity 0.76 and 0.68; correlation 0.58 and 0.60). Once total intensity is modelled, the missing-value indicator carries no further information about copy number: it is a consequence of the same low signal.
+
+\subsection{Imputation (RQ3)}
+On the hidden values (Table~\ref{tab:imp}, Figure~\ref{fig:imp}), the proposed method had a mean absolute error of 0.041 (HNSC) and 0.037 (LUSC), against 0.059 and 0.062 for k-nearest tumors, the best standard method: 30\% and 40\% lower. The raw IDAT beta on its own was worse than k-nearest tumors and biased downward ($-0.040$, $-0.029$). It is the combination, raw signal shrunk according to how reliable it is at that intensity, that works. Removing the copy-number term changed nothing (0.0412 against 0.0413; 0.0371 against 0.0372), and errors in loss regions were no larger than in neutral regions. All model-based methods were biased slightly upward (about $+0.017$), which we did not correct.
+
+\begin{table}[htbp]\centering\small
+\caption{Masked-value validation: error on hidden low-intensity values (beta scale).}\label{tab:imp}
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{3}{c}{HNSC} & \multicolumn{3}{c}{LUSC}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & MAE & RMSE & Bias & MAE & RMSE & Bias\\\midrule
+Probe mean & 0.069 & 0.120 & $+0.019$ & 0.071 & 0.125 & $+0.022$\\
+k-nearest tumors & 0.059 & 0.102 & $+0.019$ & 0.062 & 0.108 & $+0.021$\\
+Neighbouring CpGs & 0.110 & 0.187 & $-0.010$ & 0.108 & 0.184 & $-0.006$\\
+Raw IDAT beta & 0.077 & 0.098 & $-0.040$ & 0.072 & 0.087 & $-0.029$\\
+Proposed, no copy number & \textbf{0.041} & \textbf{0.065} & $+0.017$ & \textbf{0.037} & \textbf{0.058} & $+0.016$\\
+Proposed & \textbf{0.041} & \textbf{0.065} & $+0.017$ & \textbf{0.037} & \textbf{0.058} & $+0.016$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig2_imputation.pdf}
+\caption{Masked-value validation. (a) Mean absolute error and (b) mean error of six imputation methods on hidden low-intensity values.}\label{fig:imp}
+\end{figure}
+
+\subsection{Downstream effects (RQ4)}
+Genome-wide, missing values are too few to matter: the median share missing in loss regions was 1.5\% (HNSC) and 1.4\% (LUSC), and imputing them moved the per-tumor loss-minus-neutral mean beta difference from $+0.0128$ to $+0.0142$ and from $+0.0141$ to $+0.0165$. Locally, the picture is different (Figure~\ref{fig:cdkn2a}). CDKN2A was lost in 153 of 519 HNSC and 94 of 368 LUSC tumors; in those tumors 9.3\% and 14.7\% of its probes were missing, against 0.8\% and 1.9\% in the others. Imputation raised the mean CDKN2A beta in loss tumors from 0.163 to 0.170 (HNSC) and from 0.170 to 0.190 (LUSC); the median tumor did not change, but 5 and 15 tumors changed by more than 0.05 (up to 0.13). Imputed values almost always sat above complete-case values, partly reflecting the method's own upward bias.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/fig3_cdkn2a.pdf}
+\caption{CDKN2A (9p21). (a) Share of the five CDKN2A probes missing per tumor, with and without a loss there; bars mark means. (b) Mean CDKN2A beta in tumors with a loss: complete case against imputed; dotted line is equality.}\label{fig:cdkn2a}
+\end{figure}
+
+\section{Discussion and Limitations}
+Probe failure on tumor methylation arrays is missing not at random in a precise, measurable way: it follows copy number, monotonically, from amplifications to deep losses, in two cancers. This is what SeSAMe's masking is designed to do \citep{zhou2018}, and our contribution is to quantify it in real tumors with a model that never sees the SNP-array data. Two ablations then show that modelling this dependence adds nothing, for copy-number calls or for imputation, once the raw intensity is in the model. The useful finding is simpler: the raw IDAT signal, which standard pipelines discard once a value is masked, recovers low-intensity values 30 to 40\% more accurately than k-nearest tumors when it is shrunk by a measurement model.
+
+What to do with the real missing values depends on where they are. Outside deep losses, they are low-quality measurements of DNA that is present, and the raw-signal imputation is a reasonable choice. In a deep loss, the tumor's methylation at a deleted locus is not defined: the signal comes from contaminating normal cells and background, which is exactly what the masking removes. Any imputation there, from neighbouring tumors or from the raw signal, puts back a value with no tumor meaning. We recommend calling copy number from the same array (as here, or with dedicated tools) and treating failed probes in deep losses as structurally missing.
+
+\textbf{Limitations.} First, the masked-value validation hides values that passed detection, so their raw signal is cleaner than that of truly failed probes; real accuracy for failed probes is lower and cannot be measured without an external truth such as sequencing. Second, all model-based imputations were biased upward by about 0.017, and we did not correct this. Third, the copy-number model is modest (median correlation with SNP6 about 0.58), probably because tumor purity varies; a purity-aware model might call deep losses better. Fourth, two squamous cancers and one array type (450K) were studied. Fifth, the downstream effects were small, so this paper's practical value is the measurement and the recommendation, not a change in published results.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\singlespacing
+\bibitem[Bibikova et~al.(2011)]{bibikova2011} Bibikova, M., Barnes, B., Tsan, C., Ho, V., Klotzle, B., Le, J. M., Delano, D., Zhang, L., Schroth, G. P., Gunderson, K. L., Fan, J.-B., and Shen, R. (2011). High density DNA methylation array with single CpG site resolution. \emph{Genomics}, 98(4), 288--295.
+\bibitem[Cancer Genome Atlas Network(2015)]{tcga_hnsc2015} Cancer Genome Atlas Network (2015). Comprehensive genomic characterization of head and neck squamous cell carcinomas. \emph{Nature}, 517, 576--582.
+\bibitem[Cancer Genome Atlas Research Network(2012)]{tcga_lusc2012} Cancer Genome Atlas Research Network (2012). Comprehensive genomic characterization of squamous cell lung cancers. \emph{Nature}, 489, 519--525.
+\bibitem[Dempster et~al.(1977)]{dempster1977} Dempster, A. P., Laird, N. M., and Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM algorithm. \emph{Journal of the Royal Statistical Society, Series B}, 39(1), 1--38.
+\bibitem[Di Lena et~al.(2019)]{dilena2019} Di Lena, P., Sala, C., Prodi, A., and Nardini, C. (2019). Missing value estimation methods for DNA methylation data. \emph{Bioinformatics}, 35(19), 3786--3793.
+\bibitem[Di Lena et~al.(2020)]{dilena2020} Di Lena, P., Sala, C., Prodi, A., and Nardini, C. (2020). Methylation data imputation performances under different representations and missingness patterns. \emph{BMC Bioinformatics}, 21, 268.
+\bibitem[Du et~al.(2010)]{du2010} Du, P., Zhang, X., Huang, C.-C., Jafari, N., Kibbe, W. A., Hou, L., and Lin, S. M. (2010). Comparison of Beta-value and M-value methods for quantifying methylation levels by microarray analysis. \emph{BMC Bioinformatics}, 11, 587.
+\bibitem[Grossman et~al.(2016)]{grossman2016} Grossman, R. L., Heath, A. P., Ferretti, V., Varmus, H. E., Lowy, D. R., Kibbe, W. A., and Staudt, L. M. (2016). Toward a shared vision for cancer genomic data. \emph{New England Journal of Medicine}, 375(12), 1109--1112.
+\bibitem[Little and Rubin(2019)]{littlerubin2019} Little, R. J. A., and Rubin, D. B. (2019). \emph{Statistical Analysis with Missing Data} (3rd ed.). Wiley.
+\bibitem[Rabiner(1989)]{rabiner1989} Rabiner, L. R. (1989). A tutorial on hidden Markov models and selected applications in speech recognition. \emph{Proceedings of the IEEE}, 77(2), 257--286.
+\bibitem[Rubin(1976)]{rubin1976} Rubin, D. B. (1976). Inference and missing data. \emph{Biometrika}, 63(3), 581--592.
+\bibitem[Troyanskaya et~al.(2001)]{troyanskaya2001} Troyanskaya, O., Cantor, M., Sherlock, G., Brown, P., Hastie, T., Tibshirani, R., Botstein, D., and Altman, R. B. (2001). Missing value estimation methods for DNA microarrays. \emph{Bioinformatics}, 17(6), 520--525.
+\bibitem[Zhou et~al.(2017)]{zhou2017} Zhou, W., Laird, P. W., and Shen, H. (2017). Comprehensive characterization, annotation and innovative use of Infinium DNA methylation BeadChip probes. \emph{Nucleic Acids Research}, 45(4), e22.
+\bibitem[Zhou et~al.(2018)]{zhou2018} Zhou, W., Triche, T. J., Laird, P. W., and Shen, H. (2018). SeSAMe: reducing artifactual detection of DNA methylation by Infinium BeadChips in genomic deletions. \emph{Nucleic Acids Research}, 46(20), e123.
+\end{thebibliography}
+
+\clearpage
+\section*{Appendix A: Data and code availability}
+All data are open access through the NCI Genomic Data Commons (TCGA-HNSC, TCGA-LUSC). Code, result tables and logs are at\\ \url{https://github.com/SelormB/methylation-probe-failure}. All computation ran on Purdue Anvil (ACCESS): CPU for download and array building, one NVIDIA A100 for the model, imputation and figures (about 6 GPU-hours in total). Seeds were fixed at 100. Every number in the text is in \texttt{figures/numbers.txt} or \texttt{results/}, written by the cluster jobs.
+
+\section*{Appendix B: Core code (imputation)}
+\lstinputlisting[language=Python,linerange={74-106}]{code/40_impute_stage2.py}
+
+\end{document}
