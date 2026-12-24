@@ -1,0 +1,5 @@
+== TCGA-OV
+TCGA-OV: 10 primary tumors with beta + both IDATs + copy number
+TCGA-OV: complete tumors 10, failed files 0, clinical cases 608
+TCGA-OV: 10 complete tumors
+TCGA-OV: fewer than 30 tumors with 450K + IDAT + copy number; skipping

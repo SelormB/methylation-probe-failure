@@ -1,0 +1,20 @@
+== TCGA-LUSC: with missingness emission (MNAR)
+EM iterations per tumor chunk [122, 103] (cap 150); final relative log-likelihood change per chunk ['8.6e-07', '4.7e-07']; time 2621s
+        state  median probes/tumor  median missing rate  tumors (>200 probes)  log OR vs neutral
+    deep loss              28.5631               0.0775                    95             2.7083
+         loss           88803.4570               0.0131                   368             0.8634
+      neutral          164486.0391               0.0056                   368             0.0000
+         gain          127515.5586               0.0030                   368            -0.6316
+amplification           21466.6572               0.0009                   359            -1.8749
+Validation vs SNP6 copy number: loss sensitivity 0.679, specificity 0.841; gain sensitivity 0.842; per-tumor correlation of posterior intensity shift with SNP6 log2 ratio: median 0.592 (IQR 0.378-0.742)
+
+== TCGA-LUSC: without missingness emission (ablation)
+EM iterations per tumor chunk [115, 82] (cap 150); final relative log-likelihood change per chunk ['8.8e-07', '7.3e-07']; time 2291s
+        state  median probes/tumor  median missing rate  tumors (>200 probes)  log OR vs neutral
+    deep loss              25.2108               0.0597                    86             2.3966
+         loss           89804.7422               0.0125                   368             0.7854
+      neutral          165952.0625               0.0057                   368             0.0000
+         gain          126037.7812               0.0032                   368            -0.5913
+amplification           20530.7256               0.0010                   359            -1.7139
+Validation vs SNP6 copy number: loss sensitivity 0.684, specificity 0.838; gain sensitivity 0.836; per-tumor correlation of posterior intensity shift with SNP6 log2 ratio: median 0.604 (IQR 0.396-0.739)
+

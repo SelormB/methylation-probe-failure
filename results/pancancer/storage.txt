@@ -1,0 +1,273 @@
+TCGA-ACC files 2.3G arrays 434M
+TCGA-BA-4074.beta.txt files  arrays 
+TCGA-BA-4074.seg.txt files  arrays 
+TCGA-BA-5149.beta.txt files  arrays 
+TCGA-BA-5149.seg.txt files  arrays 
+TCGA-BA-6869.beta.txt files  arrays 
+TCGA-BA-6869.seg.txt files  arrays 
+TCGA-BA-6870.beta.txt files  arrays 
+TCGA-BA-6870.seg.txt files  arrays 
+TCGA-BA-A6DG.beta.txt files  arrays 
+TCGA-BA-A6DG.seg.txt files  arrays 
+TCGA-BA-A6DJ.beta.txt files  arrays 
+TCGA-BA-A6DJ.seg.txt files  arrays 
+TCGA-BA-A8YP.beta.txt files  arrays 
+TCGA-BA-A8YP.seg.txt files  arrays 
+TCGA-BB-4223.beta.txt files  arrays 
+TCGA-BB-4223.seg.txt files  arrays 
+TCGA-BB-7866.beta.txt files  arrays 
+TCGA-BB-7866.seg.txt files  arrays 
+TCGA-BB-7872.beta.txt files  arrays 
+TCGA-BB-7872.seg.txt files  arrays 
+TCGA-BB-8601.beta.txt files  arrays 
+TCGA-BB-8601.seg.txt files  arrays 
+TCGA-BB-A5HZ.beta.txt files  arrays 
+TCGA-BB-A5HZ.seg.txt files  arrays 
+TCGA-BB-A6UM.beta.txt files  arrays 
+TCGA-BB-A6UM.seg.txt files  arrays 
+TCGA-BLCA files 12G arrays 2.2G
+TCGA-BRCA files 23G arrays 4.2G
+TCGA-C9-A480.beta.txt files  arrays 
+TCGA-C9-A480.seg.txt files  arrays 
+TCGA-CESC files 8.5G arrays 1.6G
+TCGA-CHOL files 1.1G arrays 206M
+TCGA-CN-4722.beta.txt files  arrays 
+TCGA-CN-4722.seg.txt files  arrays 
+TCGA-CN-4725.beta.txt files  arrays 
+TCGA-CN-4725.seg.txt files  arrays 
+TCGA-CN-4735.beta.txt files  arrays 
+TCGA-CN-4735.seg.txt files  arrays 
+TCGA-CN-4740.beta.txt files  arrays 
+TCGA-CN-4740.seg.txt files  arrays 
+TCGA-CN-5358.beta.txt files  arrays 
+TCGA-CN-5358.seg.txt files  arrays 
+TCGA-CN-5363.beta.txt files  arrays 
+TCGA-CN-5363.seg.txt files  arrays 
+TCGA-CN-6013.beta.txt files  arrays 
+TCGA-CN-6013.seg.txt files  arrays 
+TCGA-CN-6020.beta.txt files  arrays 
+TCGA-CN-6020.seg.txt files  arrays 
+TCGA-CN-6995.beta.txt files  arrays 
+TCGA-CN-6995.seg.txt files  arrays 
+TCGA-CN-A49B.beta.txt files  arrays 
+TCGA-CN-A49B.seg.txt files  arrays 
+TCGA-CN-A63V.beta.txt files  arrays 
+TCGA-CN-A63V.seg.txt files  arrays 
+TCGA-CN-A6V1.beta.txt files  arrays 
+TCGA-CN-A6V1.seg.txt files  arrays 
+TCGA-COAD files 8.5G arrays 1.6G
+TCGA-CQ-5329.beta.txt files  arrays 
+TCGA-CQ-5329.seg.txt files  arrays 
+TCGA-CQ-5331.beta.txt files  arrays 
+TCGA-CQ-5331.seg.txt files  arrays 
+TCGA-CQ-6220.beta.txt files  arrays 
+TCGA-CQ-6220.seg.txt files  arrays 
+TCGA-CQ-A4CD.beta.txt files  arrays 
+TCGA-CQ-A4CD.seg.txt files  arrays 
+TCGA-CQ-A4CH.beta.txt files  arrays 
+TCGA-CQ-A4CH.seg.txt files  arrays 
+TCGA-CR-5243.beta.txt files  arrays 
+TCGA-CR-5243.seg.txt files  arrays 
+TCGA-CR-5247.beta.txt files  arrays 
+TCGA-CR-5247.seg.txt files  arrays 
+TCGA-CR-6470.beta.txt files  arrays 
+TCGA-CR-6470.seg.txt files  arrays 
+TCGA-CR-6473.beta.txt files  arrays 
+TCGA-CR-6473.seg.txt files  arrays 
+TCGA-CR-6477.beta.txt files  arrays 
+TCGA-CR-6477.seg.txt files  arrays 
+TCGA-CR-6487.beta.txt files  arrays 
+TCGA-CR-6487.seg.txt files  arrays 
+TCGA-CR-6492.beta.txt files  arrays 
+TCGA-CR-6492.seg.txt files  arrays 
+TCGA-CR-6493.beta.txt files  arrays 
+TCGA-CR-6493.seg.txt files  arrays 
+TCGA-CR-7371.beta.txt files  arrays 
+TCGA-CR-7371.seg.txt files  arrays 
+TCGA-CR-7372.beta.txt files  arrays 
+TCGA-CR-7372.seg.txt files  arrays 
+TCGA-CR-7374.beta.txt files  arrays 
+TCGA-CR-7374.seg.txt files  arrays 
+TCGA-CR-7391.beta.txt files  arrays 
+TCGA-CR-7391.seg.txt files  arrays 
+TCGA-CR-7397.beta.txt files  arrays 
+TCGA-CR-7397.seg.txt files  arrays 
+TCGA-CR-7398.beta.txt files  arrays 
+TCGA-CR-7398.seg.txt files  arrays 
+TCGA-CR-7401.beta.txt files  arrays 
+TCGA-CR-7401.seg.txt files  arrays 
+TCGA-CV-5434.beta.txt files  arrays 
+TCGA-CV-5434.seg.txt files  arrays 
+TCGA-CV-5436.beta.txt files  arrays 
+TCGA-CV-5436.seg.txt files  arrays 
+TCGA-CV-5441.beta.txt files  arrays 
+TCGA-CV-5441.seg.txt files  arrays 
+TCGA-CV-5977.beta.txt files  arrays 
+TCGA-CV-5977.seg.txt files  arrays 
+TCGA-CV-5978.beta.txt files  arrays 
+TCGA-CV-5978.seg.txt files  arrays 
+TCGA-CV-6436.beta.txt files  arrays 
+TCGA-CV-6436.seg.txt files  arrays 
+TCGA-CV-6934.beta.txt files  arrays 
+TCGA-CV-6934.seg.txt files  arrays 
+TCGA-CV-6935.beta.txt files  arrays 
+TCGA-CV-6935.seg.txt files  arrays 
+TCGA-CV-6945.beta.txt files  arrays 
+TCGA-CV-6945.seg.txt files  arrays 
+TCGA-CV-6951.beta.txt files  arrays 
+TCGA-CV-6951.seg.txt files  arrays 
+TCGA-CV-6960.beta.txt files  arrays 
+TCGA-CV-6960.seg.txt files  arrays 
+TCGA-CV-7102.beta.txt files  arrays 
+TCGA-CV-7102.seg.txt files  arrays 
+TCGA-CV-7178.beta.txt files  arrays 
+TCGA-CV-7178.seg.txt files  arrays 
+TCGA-CV-7235.beta.txt files  arrays 
+TCGA-CV-7235.seg.txt files  arrays 
+TCGA-CV-7238.beta.txt files  arrays 
+TCGA-CV-7238.seg.txt files  arrays 
+TCGA-CV-7242.beta.txt files  arrays 
+TCGA-CV-7242.seg.txt files  arrays 
+TCGA-CV-7245.beta.txt files  arrays 
+TCGA-CV-7245.seg.txt files  arrays 
+TCGA-CV-7248.beta.txt files  arrays 
+TCGA-CV-7248.seg.txt files  arrays 
+TCGA-CV-7252.beta.txt files  arrays 
+TCGA-CV-7252.seg.txt files  arrays 
+TCGA-CV-7253.beta.txt files  arrays 
+TCGA-CV-7253.seg.txt files  arrays 
+TCGA-CV-7261.beta.txt files  arrays 
+TCGA-CV-7261.seg.txt files  arrays 
+TCGA-CV-7263.beta.txt files  arrays 
+TCGA-CV-7263.seg.txt files  arrays 
+TCGA-CV-7406.beta.txt files  arrays 
+TCGA-CV-7406.seg.txt files  arrays 
+TCGA-CV-7414.beta.txt files  arrays 
+TCGA-CV-7414.seg.txt files  arrays 
+TCGA-CV-7415.beta.txt files  arrays 
+TCGA-CV-7415.seg.txt files  arrays 
+TCGA-CV-7424.beta.txt files  arrays 
+TCGA-CV-7424.seg.txt files  arrays 
+TCGA-CV-7430.beta.txt files  arrays 
+TCGA-CV-7430.seg.txt files  arrays 
+TCGA-CV-7432.beta.txt files  arrays 
+TCGA-CV-7432.seg.txt files  arrays 
+TCGA-CV-7434.beta.txt files  arrays 
+TCGA-CV-7434.seg.txt files  arrays 
+TCGA-CV-A45O.beta.txt files  arrays 
+TCGA-CV-A45O.seg.txt files  arrays 
+TCGA-CV-A45W.beta.txt files  arrays 
+TCGA-CV-A45W.seg.txt files  arrays 
+TCGA-CV-A45Y.beta.txt files  arrays 
+TCGA-CV-A45Y.seg.txt files  arrays 
+TCGA-CV-A460.beta.txt files  arrays 
+TCGA-CV-A460.seg.txt files  arrays 
+TCGA-CV-A461.beta.txt files  arrays 
+TCGA-CV-A461.seg.txt files  arrays 
+TCGA-CX-A4AQ.beta.txt files  arrays 
+TCGA-CX-A4AQ.seg.txt files  arrays 
+TCGA-D6-6515.beta.txt files  arrays 
+TCGA-D6-6515.seg.txt files  arrays 
+TCGA-D6-6824.beta.txt files  arrays 
+TCGA-D6-6824.seg.txt files  arrays 
+TCGA-D6-A6EN.beta.txt files  arrays 
+TCGA-D6-A6EN.seg.txt files  arrays 
+TCGA-D6-A6ES.beta.txt files  arrays 
+TCGA-D6-A6ES.seg.txt files  arrays 
+TCGA-DLBC files 1.4G arrays 270M
+TCGA-DQ-5630.beta.txt files  arrays 
+TCGA-DQ-5630.seg.txt files  arrays 
+TCGA-DQ-7588.beta.txt files  arrays 
+TCGA-DQ-7588.seg.txt files  arrays 
+TCGA-DQ-7590.beta.txt files  arrays 
+TCGA-DQ-7590.seg.txt files  arrays 
+TCGA-DQ-7591.beta.txt files  arrays 
+TCGA-DQ-7591.seg.txt files  arrays 
+TCGA-DQ-7592.beta.txt files  arrays 
+TCGA-DQ-7592.seg.txt files  arrays 
+TCGA-DQ-7595.beta.txt files  arrays 
+TCGA-DQ-7595.seg.txt files  arrays 
+TCGA-DQ-7596.beta.txt files  arrays 
+TCGA-DQ-7596.seg.txt files  arrays 
+TCGA-ESCA files 5.3G arrays 1012M
+TCGA-F7-7848.beta.txt files  arrays 
+TCGA-F7-7848.seg.txt files  arrays 
+TCGA-F7-A50J.beta.txt files  arrays 
+TCGA-F7-A50J.seg.txt files  arrays 
+TCGA-GBM files 4.0G arrays 761M
+TCGA-HD-7753.beta.txt files  arrays 
+TCGA-HD-7753.seg.txt files  arrays 
+TCGA-HD-A4C1.beta.txt files  arrays 
+TCGA-HD-A4C1.seg.txt files  arrays 
+TCGA-HL-7533.beta.txt files  arrays 
+TCGA-HL-7533.seg.txt files  arrays 
+TCGA-HNSC files 15G arrays 2.8G
+TCGA-IQ-7630.beta.txt files  arrays 
+TCGA-IQ-7630.seg.txt files  arrays 
+TCGA-IQ-A61E.beta.txt files  arrays 
+TCGA-IQ-A61E.seg.txt files  arrays 
+TCGA-IQ-A61H.beta.txt files  arrays 
+TCGA-IQ-A61H.seg.txt files  arrays 
+TCGA-IQ-A61J.beta.txt files  arrays 
+TCGA-IQ-A61J.seg.txt files  arrays 
+TCGA-IQ-A61L.beta.txt files  arrays 
+TCGA-IQ-A61L.seg.txt files  arrays 
+TCGA-IQ-A6SG.beta.txt files  arrays 
+TCGA-IQ-A6SG.seg.txt files  arrays 
+TCGA-IQ-A6SH.beta.txt files  arrays 
+TCGA-IQ-A6SH.seg.txt files  arrays 
+TCGA-KICH files 1.9G arrays 370M
+TCGA-KIRC files 9.1G arrays 1.7G
+TCGA-KIRP files 7.9G arrays 1.5G
+TCGA-LAML files 1.0K arrays 
+TCGA-LGG files 15G arrays 2.8G
+TCGA-LIHC files 11G arrays 2.1G
+TCGA-LUAD files 14G arrays 2.5G
+TCGA-LUSC files 11G arrays 2.0G
+TCGA-MESO files 2.5G arrays 482M
+TCGA-MZ-A5BI.beta.txt files  arrays 
+TCGA-MZ-A5BI.seg.txt files  arrays 
+TCGA-OV files 291M arrays 
+TCGA-P3-A5QF.beta.txt files  arrays 
+TCGA-P3-A5QF.seg.txt files  arrays 
+TCGA-P3-A6T4.beta.txt files  arrays 
+TCGA-P3-A6T4.seg.txt files  arrays 
+TCGA-P3-A6T7.beta.txt files  arrays 
+TCGA-P3-A6T7.seg.txt files  arrays 
+TCGA-PAAD files 5.3G arrays 1005M
+TCGA-PCPG files 5.1G arrays 957M
+TCGA-PRAD files 15G arrays 2.7G
+TCGA-QK-A6IF.beta.txt files  arrays 
+TCGA-QK-A6IF.seg.txt files  arrays 
+TCGA-QK-A6VB.beta.txt files  arrays 
+TCGA-QK-A6VB.seg.txt files  arrays 
+TCGA-QK-A6VC.beta.txt files  arrays 
+TCGA-QK-A6VC.seg.txt files  arrays 
+TCGA-QK-A8Z7.beta.txt files  arrays 
+TCGA-QK-A8Z7.seg.txt files  arrays 
+TCGA-QK-A8ZB.beta.txt files  arrays 
+TCGA-QK-A8ZB.seg.txt files  arrays 
+TCGA-READ files 2.8G arrays 534M
+TCGA-SARC files 7.4G arrays 1.4G
+TCGA-SKCM files 3.0G arrays 576M
+TCGA-STAD files 12G arrays 2.2G
+TCGA-TGCT files 4.3G arrays 826M
+TCGA-THCA files 15G arrays 2.7G
+TCGA-THYM files 3.6G arrays 684M
+TCGA-TN-A7HI.beta.txt files  arrays 
+TCGA-TN-A7HI.seg.txt files  arrays 
+TCGA-UCEC files 13G arrays 2.3G
+TCGA-UCS files 1.7G arrays 315M
+TCGA-UF-A718.beta.txt files  arrays 
+TCGA-UF-A718.seg.txt files  arrays 
+TCGA-UF-A7J9.beta.txt files  arrays 
+TCGA-UF-A7J9.seg.txt files  arrays 
+TCGA-UF-A7JH.beta.txt files  arrays 
+TCGA-UF-A7JH.seg.txt files  arrays 
+TCGA-UF-A7JO.beta.txt files  arrays 
+TCGA-UF-A7JO.seg.txt files  arrays 
+TCGA-UF-A7JS.beta.txt files  arrays 
+TCGA-UF-A7JS.seg.txt files  arrays 
+TCGA-UVM files 2.3G arrays 444M
+TCGA-WA-A7H4.beta.txt files  arrays 
+TCGA-WA-A7H4.seg.txt files  arrays 

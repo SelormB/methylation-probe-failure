@@ -1,0 +1,10 @@
+== TCGA-KIRP: with missingness emission (MNAR)
+EM iterations per tumor chunk [82, 62] (cap 150); final relative log-likelihood change per chunk ['9.0e-07', '4.3e-07']; time 1640s
+        state  median probes/tumor  median missing rate  tumors (>200 probes)  log OR vs neutral
+    deep loss              39.9572               0.0569                    73             2.6301
+         loss           79667.8164               0.0097                   274             0.8127
+      neutral          171555.6250               0.0043                   274             0.0000
+         gain          119831.0703               0.0023                   274            -0.6153
+amplification            7703.8108               0.0009                   181            -1.5942
+Validation vs SNP6 copy number: loss sensitivity 0.839, specificity 0.814; gain sensitivity 0.770; per-tumor correlation of posterior intensity shift with SNP6 log2 ratio: median 0.492 (IQR 0.331-0.649)
+

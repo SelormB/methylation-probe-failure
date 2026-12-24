@@ -33,7 +33,7 @@ TCGA's processed Illumina 450K methylation data (SeSAMe beta values from the GDC
 - **A measurement-error imputation** that shrinks each probe's raw IDAT beta toward its cross-tumor mean, by an amount learned from probe type and intensity.
 - **A masked-value validation** that hides observed low-intensity values and scores six methods against them.
 
-**Probe failure follows copy number monotonically in both cancers, up to 11× more missing at CDKN2A in tumors that lost it. But modelling that dependence adds nothing; the raw signal does the work, cutting imputation error 30–40% compared with k-nearest tumors. In deep losses, imputation has no tumor meaning, and failed probes should be treated as structurally missing.**
+**Probe failure follows copy number monotonically in both cancers, up to 11× more missing at CDKN2A in tumors that lost it. But modelling that dependence adds nothing; the raw signal does the work, cutting imputation error 30–40% compared with k-nearest tumors. In deep losses, imputation has no tumor meaning, and failed probes should be treated as structurally missing. All of this replicates in 31 TCGA cancers (8,290 tumors).**
 
 ![Probe failure by copy-number state and by SNP-array copy number](figures/fig1_mechanism.png)
 
@@ -152,12 +152,23 @@ Medians over tumors (`results/hmm1_*_converged.txt`). Deep losses are rare (abou
 
 ---
 
+## Pan-cancer replication (31 cancers, 8,290 tumors)
+
+The same pipeline on every TCGA project with 450K data and at least 30 complete tumors (`slurm/60_pancancer_array.sh`, `slurm/61_pancancer_summary.sh`):
+
+- Losses raise and gains lower the odds of a missing value in **31 of 31 cancers**; the full deep loss > loss > neutral > gain > amplification order holds in every cancer. Median log odds ratios: deep loss +2.65, loss +0.99 (range +0.47 to +1.40), gain −0.57, amplification −1.64.
+- SNP6 check (model-free): most deleted 5% of values missing a median 6.1× as often as the most gained 5% (range 2.0–24.9).
+- Raw-signal imputation beats k-nearest tumors in **31 of 31**; median error reduction 41% (range 24–66%). The copy-number term changes error by at most 0.0003.
+- CDKN2A missing more often in tumors with a loss there in 29 of 31 cancers (median 7.6×); PTEN 24 of 24, RB1 31 of 31, SMAD4 29 of 31.
+
+Per-cancer table: `results/pancancer/pancancer_summary.csv`; numbers: `figures/pancancer/numbers.txt`; figures: `figures/pancancer/`. LAML (no 450K) and OV (10 tumors, mostly 27K) were skipped.
+
 ## Limitations
 
 1. The validation hides values that *passed* detection, so it is optimistic for truly failed probes; their accuracy needs an external truth such as sequencing.
 2. All model-based imputations were biased upward by about 0.017; this was not corrected.
 3. The copy-number model is modest (median correlation with SNP6 about 0.58), probably because tumor purity varies.
-4. Two squamous cancers and one array type (450K).
+4. One array type (450K); SNP6 copy-number call accuracy checked only in HNSC and LUSC.
 5. Downstream effects were small; the value of this work is the measurement and the recommendation.
 
 ---

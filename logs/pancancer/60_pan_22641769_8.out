@@ -1,0 +1,152 @@
+== TCGA-GBM
+TCGA-GBM: 138 primary tumors with beta + both IDATs + copy number
+  200/552 files
+  400/552 files
+TCGA-GBM: complete tumors 138, failed files 0, clinical cases 617
+TCGA-GBM: 138 complete tumors
+TCGA-GBM: 138 tumors x 445106 probes (type I 122634, type II 322472)
+  parser check TCGA-06-0125: corr(IDAT beta, GDC beta) = 0.995, missing beta 8.19%
+  parser check TCGA-06-0152: corr(IDAT beta, GDC beta) = 0.995, missing beta 8.50%
+  parser check TCGA-06-0171: corr(IDAT beta, GDC beta) = 0.998, missing beta 8.20%
+  parser check TCGA-06-0190: corr(IDAT beta, GDC beta) = 0.997, missing beta 8.16%
+  parser check TCGA-06-0210: corr(IDAT beta, GDC beta) = 0.996, missing beta 8.39%
+  built 50/138
+  built 100/138
+TCGA-GBM: arrays written to /anvil/scratch/x-sbuaka/methyl_mnar/data/TCGA-GBM/arrays; usable tumors 138/138
+10:09:12 TCGA-GBM: 138 tumors, 406265 / 445106 probes used
+10:09:15 fitting with missingness emission (MNAR)
+10:09:15  tumors 1-138 of 138
+10:09:29   iter  1  loglik -7,988,747.6  (11.2s)
+10:09:40   iter  2  loglik -5,871,575.7  (11.1s)
+10:09:51   iter  3  loglik -5,398,023.8  (11.1s)
+10:10:02   iter  4  loglik -5,153,626.1  (11.0s)
+10:10:13   iter  5  loglik -5,056,584.2  (11.1s)
+10:10:24   iter  6  loglik -5,005,056.5  (11.1s)
+10:10:35   iter  7  loglik -4,963,586.6  (11.1s)
+10:10:47   iter  8  loglik -4,935,394.1  (11.1s)
+10:10:58   iter  9  loglik -4,915,890.8  (11.2s)
+10:11:09   iter 10  loglik -4,899,397.0  (11.1s)
+10:11:20   iter 11  loglik -4,884,235.5  (11.1s)
+10:11:31   iter 12  loglik -4,874,543.9  (11.1s)
+10:11:42   iter 13  loglik -4,868,562.9  (11.1s)
+10:11:53   iter 14  loglik -4,861,011.1  (11.2s)
+10:12:05   iter 15  loglik -4,855,644.8  (11.2s)
+10:12:16   iter 16  loglik -4,850,741.1  (11.1s)
+10:12:27   iter 17  loglik -4,845,965.9  (11.2s)
+10:12:38   iter 18  loglik -4,842,087.1  (11.1s)
+10:12:49   iter 19  loglik -4,838,317.7  (11.1s)
+10:13:00   iter 20  loglik -4,835,689.3  (11.1s)
+10:13:11   iter 21  loglik -4,833,425.4  (11.2s)
+10:13:22   iter 22  loglik -4,830,645.9  (11.1s)
+10:13:33   iter 23  loglik -4,826,933.2  (11.1s)
+10:13:45   iter 24  loglik -4,824,555.4  (11.1s)
+10:13:56   iter 25  loglik -4,822,750.1  (11.2s)
+10:14:07   iter 26  loglik -4,821,008.4  (11.1s)
+10:14:18   iter 27  loglik -4,819,667.9  (11.1s)
+10:14:29   iter 28  loglik -4,818,436.7  (11.0s)
+10:14:40   iter 29  loglik -4,817,320.2  (11.1s)
+10:14:51   iter 30  loglik -4,816,301.2  (11.1s)
+10:15:02   iter 31  loglik -4,815,341.4  (11.1s)
+10:15:13   iter 32  loglik -4,814,404.4  (11.1s)
+10:15:24   iter 33  loglik -4,813,376.7  (11.1s)
+10:15:35   iter 34  loglik -4,812,198.2  (11.1s)
+10:15:47   iter 35  loglik -4,810,953.9  (11.1s)
+10:15:58   iter 36  loglik -4,809,463.5  (11.2s)
+10:16:09   iter 37  loglik -4,807,035.3  (11.1s)
+10:16:20   iter 38  loglik -4,804,673.0  (11.1s)
+10:16:31   iter 39  loglik -4,803,868.0  (11.1s)
+10:16:42   iter 40  loglik -4,803,141.9  (11.1s)
+10:16:53   iter 41  loglik -4,802,387.9  (11.2s)
+10:17:04   iter 42  loglik -4,801,543.6  (11.1s)
+10:17:16   iter 43  loglik -4,800,847.7  (11.2s)
+10:17:27   iter 44  loglik -4,800,334.8  (11.1s)
+10:17:38   iter 45  loglik -4,799,917.7  (11.1s)
+10:17:49   iter 46  loglik -4,799,514.2  (11.1s)
+10:18:00   iter 47  loglik -4,798,711.1  (11.1s)
+10:18:11   iter 48  loglik -4,797,367.1  (11.1s)
+10:18:22   iter 49  loglik -4,796,488.9  (11.1s)
+10:18:33   iter 50  loglik -4,795,892.8  (11.1s)
+10:18:45   iter 51  loglik -4,795,340.9  (11.1s)
+10:18:56   iter 52  loglik -4,794,826.1  (11.1s)
+10:19:07   iter 53  loglik -4,794,330.4  (11.0s)
+10:19:18   iter 54  loglik -4,793,876.5  (11.1s)
+10:19:29   iter 55  loglik -4,793,522.7  (11.2s)
+10:19:40   iter 56  loglik -4,793,246.2  (11.2s)
+10:19:51   iter 57  loglik -4,792,999.6  (11.1s)
+10:20:02   iter 58  loglik -4,792,775.1  (11.1s)
+10:20:13   iter 59  loglik -4,792,568.7  (11.1s)
+10:20:25   iter 60  loglik -4,792,374.3  (11.1s)
+10:20:36   iter 61  loglik -4,792,188.6  (11.2s)
+10:20:47   iter 62  loglik -4,792,009.0  (11.1s)
+10:20:58   iter 63  loglik -4,791,831.1  (11.1s)
+10:21:09   iter 64  loglik -4,791,640.9  (11.2s)
+10:21:20   iter 65  loglik -4,791,419.7  (11.1s)
+10:21:31   iter 66  loglik -4,791,183.1  (11.2s)
+10:21:42   iter 67  loglik -4,790,975.8  (11.1s)
+10:21:54   iter 68  loglik -4,790,795.5  (11.1s)
+10:22:05   iter 69  loglik -4,790,650.4  (11.1s)
+10:22:16   iter 70  loglik -4,790,535.3  (11.0s)
+10:22:27   iter 71  loglik -4,790,447.7  (11.1s)
+10:22:38   iter 72  loglik -4,790,378.7  (11.1s)
+10:22:49   iter 73  loglik -4,790,321.7  (11.1s)
+10:23:00   iter 74  loglik -4,790,275.6  (11.1s)
+10:23:11   iter 75  loglik -4,790,234.8  (11.0s)
+10:23:22   iter 76  loglik -4,790,196.4  (11.2s)
+10:23:33   iter 77  loglik -4,790,161.2  (11.1s)
+10:23:44   iter 78  loglik -4,790,129.3  (11.1s)
+10:23:56   iter 79  loglik -4,790,104.1  (11.1s)
+10:24:07   iter 80  loglik -4,790,086.3  (11.1s)
+10:24:18   iter 81  loglik -4,790,071.4  (11.1s)
+10:24:29   iter 82  loglik -4,790,057.6  (11.1s)
+10:24:40   iter 83  loglik -4,790,044.2  (11.1s)
+10:24:51   iter 84  loglik -4,790,029.1  (11.1s)
+10:25:02   iter 85  loglik -4,790,012.7  (11.1s)
+10:25:13   iter 86  loglik -4,789,991.5  (11.1s)
+10:25:24   iter 87  loglik -4,789,953.7  (11.1s)
+10:25:35   iter 88  loglik -4,789,902.6  (11.1s)
+10:25:46   iter 89  loglik -4,789,853.6  (11.1s)
+10:25:58   iter 90  loglik -4,789,807.0  (11.1s)
+10:26:09   iter 91  loglik -4,789,754.3  (11.1s)
+10:26:20   iter 92  loglik -4,789,714.8  (11.2s)
+10:26:31   iter 93  loglik -4,789,690.2  (11.1s)
+10:26:42   iter 94  loglik -4,789,673.2  (11.1s)
+10:26:53   iter 95  loglik -4,789,661.2  (11.1s)
+10:27:04   iter 96  loglik -4,789,655.0  (11.1s)
+10:27:15   iter 97  loglik -4,789,653.0  (11.1s)
+== TCGA-GBM: with missingness emission (MNAR)
+EM iterations per tumor chunk [97] (cap 150); final relative log-likelihood change per chunk ['4.2e-07']; time 1094s
+        state  median probes/tumor  median missing rate  tumors (>200 probes)  log OR vs neutral
+    deep loss              31.4831               0.0967                    42             2.6670
+         loss           46751.1387               0.0227                   138             1.1407
+      neutral          186574.5547               0.0074                   138             0.0000
+         gain          137774.2266               0.0035                   138            -0.7445
+amplification            2737.6670               0.0005                   121            -2.8035
+Validation vs SNP6 copy number: loss sensitivity 0.608, specificity 0.891; gain sensitivity 0.683; per-tumor correlation of posterior intensity shift with SNP6 log2 ratio: median 0.445 (IQR 0.244-0.679)
+
+10:27:31 TCGA-GBM: 138 tumors x 406265 probes; real missing 1.541%
+10:27:33 masked 1,392,564 observed values (2.48% of cells) for validation
+10:27:33 fitting proposed model (with copy-number state)
+10:28:05 fitting ablation (no copy-number state)
+== TCGA-GBM: stage 2 imputation
+tumors 138, probes 406265, real missing 1.541%
+masked for validation: 1,392,564 cells (lowest-5% intensity, p = 0.5)
+copy-number shift gamma (M-value; rows type II, type I; cols deep loss, loss, neutral, gain, amplification):
+[[ 0.112  0.048  0.012 -0.037 -0.025]
+ [ 0.153 -0.018 -0.005  0.001  0.056]]
+
+Masked-value validation (beta scale):
+                       method   rmse    mae    bias  mae_deep loss  bias_deep loss  mae_loss  bias_loss  mae_neutral  bias_neutral  mae_gain  bias_gain  mae_amplification  bias_amplification
+                   probe mean 0.1286 0.0698  0.0267         0.0744          0.0111    0.0682     0.0198       0.0674        0.0263    0.0726     0.0316             0.0789              0.0387
+             k-nearest tumors 0.1146 0.0617  0.0239         0.0677          0.0099    0.0596     0.0180       0.0595        0.0233    0.0647     0.0282             0.0700              0.0357
+            neighbouring CpGs 0.1963 0.1110  0.0010         0.1076         -0.0031    0.1076    -0.0035       0.1104        0.0001    0.1140     0.0034             0.1149              0.0160
+                raw IDAT beta 0.0916 0.0741 -0.0116         0.0579         -0.0043    0.0707    -0.0106       0.0722       -0.0096    0.0786    -0.0152             0.0893             -0.0172
+     proposed, no copy number 0.0631 0.0389  0.0189         0.0415          0.0172    0.0391     0.0179       0.0374        0.0192    0.0399     0.0187             0.0447              0.0213
+proposed (copy number + IDAT) 0.0631 0.0390  0.0190         0.0427          0.0206    0.0396     0.0193       0.0376        0.0195    0.0396     0.0175             0.0445              0.0207
+
+Real missing values, downstream:
+  missing rate in loss regions: median 2.481%
+  loss-minus-neutral mean beta, complete case: median +0.0150; with imputation: median +0.0169; median per-tumor change +0.0008 (IQR -0.0000 to +0.0029)
+  CDKN2A (chr9:21.97-22.00 Mb, 4 probes): tumors with loss there 55 of 138; missing share in those tumors 26.36% vs others 5.72%
+  CDKN2A mean beta in loss tumors: complete case 0.1468, imputed 0.1590
+10:29:17 done
+TCGA-GBM done

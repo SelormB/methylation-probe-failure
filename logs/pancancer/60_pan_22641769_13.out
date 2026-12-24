@@ -1,0 +1,5 @@
+== TCGA-LAML
+TCGA-LAML: 0 primary tumors with beta + both IDATs + copy number
+TCGA-LAML: complete tumors 0, failed files 0, clinical cases 200
+TCGA-LAML: 0 complete tumors
+TCGA-LAML: fewer than 30 tumors with 450K + IDAT + copy number; skipping

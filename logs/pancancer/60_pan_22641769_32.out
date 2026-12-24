@@ -1,0 +1,103 @@
+== TCGA-UVM
+TCGA-UVM: 80 primary tumors with beta + both IDATs + copy number
+  200/320 files
+TCGA-UVM: complete tumors 80, failed files 0, clinical cases 80
+TCGA-UVM: 80 complete tumors
+TCGA-UVM: 80 tumors x 445106 probes (type I 122634, type II 322472)
+  parser check TCGA-RZ-AB0B: corr(IDAT beta, GDC beta) = 0.995, missing beta 10.43%
+  parser check TCGA-V3-A9ZX: corr(IDAT beta, GDC beta) = 0.997, missing beta 9.21%
+  parser check TCGA-V3-A9ZY: corr(IDAT beta, GDC beta) = 0.998, missing beta 8.07%
+  parser check TCGA-V4-A9E5: corr(IDAT beta, GDC beta) = 0.998, missing beta 9.49%
+  parser check TCGA-V4-A9E7: corr(IDAT beta, GDC beta) = 0.998, missing beta 9.58%
+  built 50/80
+TCGA-UVM: arrays written to /anvil/scratch/x-sbuaka/methyl_mnar/data/TCGA-UVM/arrays; usable tumors 80/80
+14:22:31 TCGA-UVM: 80 tumors, 406888 / 445106 probes used
+14:22:33 fitting with missingness emission (MNAR)
+14:22:33  tumors 1-80 of 80
+14:22:46   iter  1  loglik 5,932,614.2  (11.3s)
+14:22:57   iter  2  loglik 6,951,530.2  (11.2s)
+14:23:08   iter  3  loglik 7,136,645.6  (11.2s)
+14:23:20   iter  4  loglik 7,236,996.7  (11.3s)
+14:23:31   iter  5  loglik 7,293,946.1  (11.3s)
+14:23:42   iter  6  loglik 7,329,194.1  (11.3s)
+14:23:53   iter  7  loglik 7,347,729.5  (11.3s)
+14:24:05   iter  8  loglik 7,360,744.3  (11.3s)
+14:24:16   iter  9  loglik 7,370,526.7  (11.3s)
+14:24:27   iter 10  loglik 7,377,200.4  (11.3s)
+14:24:39   iter 11  loglik 7,382,251.1  (11.2s)
+14:24:50   iter 12  loglik 7,385,665.2  (11.3s)
+14:25:01   iter 13  loglik 7,388,808.2  (11.2s)
+14:25:12   iter 14  loglik 7,392,561.2  (11.3s)
+14:25:24   iter 15  loglik 7,397,527.5  (11.2s)
+14:25:35   iter 16  loglik 7,400,544.4  (11.2s)
+14:25:46   iter 17  loglik 7,402,781.9  (11.2s)
+14:25:57   iter 18  loglik 7,404,556.2  (11.3s)
+14:26:09   iter 19  loglik 7,405,843.9  (11.2s)
+14:26:20   iter 20  loglik 7,406,537.0  (11.3s)
+14:26:31   iter 21  loglik 7,407,166.9  (11.3s)
+14:26:42   iter 22  loglik 7,407,785.1  (11.3s)
+14:26:54   iter 23  loglik 7,408,339.9  (11.4s)
+14:27:05   iter 24  loglik 7,408,980.0  (11.3s)
+14:27:16   iter 25  loglik 7,409,824.6  (11.2s)
+14:27:28   iter 26  loglik 7,411,164.4  (11.3s)
+14:27:39   iter 27  loglik 7,412,783.0  (11.2s)
+14:27:50   iter 28  loglik 7,413,392.7  (11.2s)
+14:28:01   iter 29  loglik 7,413,757.6  (11.2s)
+14:28:13   iter 30  loglik 7,413,985.5  (11.3s)
+14:28:24   iter 31  loglik 7,414,168.3  (11.4s)
+14:28:35   iter 32  loglik 7,414,321.3  (11.3s)
+14:28:47   iter 33  loglik 7,414,452.1  (11.3s)
+14:28:58   iter 34  loglik 7,414,563.9  (11.4s)
+14:29:09   iter 35  loglik 7,414,665.1  (11.4s)
+14:29:21   iter 36  loglik 7,414,761.2  (11.3s)
+14:29:32   iter 37  loglik 7,414,851.7  (11.4s)
+14:29:43   iter 38  loglik 7,414,928.5  (11.4s)
+14:29:55   iter 39  loglik 7,414,992.3  (11.3s)
+14:30:06   iter 40  loglik 7,415,045.7  (11.3s)
+14:30:17   iter 41  loglik 7,415,090.8  (11.3s)
+14:30:29   iter 42  loglik 7,415,130.0  (11.3s)
+14:30:40   iter 43  loglik 7,415,162.7  (11.3s)
+14:30:51   iter 44  loglik 7,415,189.1  (11.3s)
+14:31:02   iter 45  loglik 7,415,210.0  (11.3s)
+14:31:14   iter 46  loglik 7,415,226.2  (11.3s)
+14:31:25   iter 47  loglik 7,415,239.0  (11.3s)
+14:31:36   iter 48  loglik 7,415,248.8  (11.2s)
+14:31:48   iter 49  loglik 7,415,256.8  (11.3s)
+14:31:59   iter 50  loglik 7,415,263.4  (11.3s)
+== TCGA-UVM: with missingness emission (MNAR)
+EM iterations per tumor chunk [50] (cap 150); final relative log-likelihood change per chunk ['8.8e-07']; time 574s
+        state  median probes/tumor  median missing rate  tumors (>200 probes)  log OR vs neutral
+    deep loss           10771.2715               0.0483                    50             2.3780
+         loss           45444.0312               0.0178                    80             1.3469
+      neutral          203617.6484               0.0047                    80             0.0000
+         gain           76489.2891               0.0022                    80            -0.7648
+amplification           17472.0859               0.0007                    62            -1.8701
+Validation vs SNP6 copy number: loss sensitivity 0.873, specificity 0.861; gain sensitivity 0.804; per-tumor correlation of posterior intensity shift with SNP6 log2 ratio: median 0.644 (IQR 0.508-0.813)
+
+14:32:13 TCGA-UVM: 80 tumors x 406888 probes; real missing 0.716%
+14:32:13 masked 815,386 observed values (2.50% of cells) for validation
+14:32:14 fitting proposed model (with copy-number state)
+14:32:28 fitting ablation (no copy-number state)
+== TCGA-UVM: stage 2 imputation
+tumors 80, probes 406888, real missing 0.716%
+masked for validation: 815,386 cells (lowest-5% intensity, p = 0.5)
+copy-number shift gamma (M-value; rows type II, type I; cols deep loss, loss, neutral, gain, amplification):
+[[ 0.058  0.002  0.001 -0.006 -0.019]
+ [ 0.046 -0.003 -0.001 -0.001  0.004]]
+
+Masked-value validation (beta scale):
+                       method   rmse    mae    bias  mae_deep loss  bias_deep loss  mae_loss  bias_loss  mae_neutral  bias_neutral  mae_gain  bias_gain  mae_amplification  bias_amplification
+                   probe mean 0.1032 0.0465  0.0171         0.0579          0.0165    0.0507     0.0212       0.0438        0.0167    0.0450     0.0149             0.0457              0.0103
+             k-nearest tumors 0.0936 0.0419  0.0147         0.0525          0.0151    0.0445     0.0188       0.0394        0.0138    0.0416     0.0132             0.0411              0.0106
+            neighbouring CpGs 0.1877 0.0909 -0.0099         0.0962         -0.0040    0.0929    -0.0044       0.0907       -0.0114    0.0897    -0.0136             0.0801             -0.0141
+                raw IDAT beta 0.0768 0.0635 -0.0505         0.0546         -0.0380    0.0606    -0.0476       0.0648       -0.0521    0.0640    -0.0509             0.0762             -0.0666
+     proposed, no copy number 0.0355 0.0217  0.0104         0.0311          0.0191    0.0249     0.0142       0.0201        0.0093    0.0194     0.0075             0.0195              0.0017
+proposed (copy number + IDAT) 0.0355 0.0218  0.0105         0.0319          0.0205    0.0249     0.0143       0.0201        0.0093    0.0194     0.0074             0.0196              0.0011
+
+Real missing values, downstream:
+  missing rate in loss regions: median 2.398%
+  loss-minus-neutral mean beta, complete case: median +0.0143; with imputation: median +0.0159; median per-tumor change +0.0013 (IQR -0.0000 to +0.0029)
+  CDKN2A (chr9:21.97-22.00 Mb, 5 probes): tumors with loss there 11 of 80; missing share in those tumors 7.27% vs others 0.29%
+  CDKN2A mean beta in loss tumors: complete case 0.1202, imputed 0.1418
+14:33:02 done
+TCGA-UVM done

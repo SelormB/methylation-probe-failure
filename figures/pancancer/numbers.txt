@@ -1,0 +1,14 @@
+cancers 31, tumors 8290
+loss log OR > 0 in 31 of 31 cancers; median +0.99 (range +0.47 to +1.40)
+gain log OR < 0 in 31 of 31; median -0.57
+amplification log OR < 0 in 31 of 31; median -1.64
+deep loss log OR median +2.65 over 31 cancers
+monotone (deep loss > loss > neutral > gain > amplification medians) in 31 of 31
+SNP6 lowest-5% vs highest-5% missing ratio: median 6.1 (range 2.0-24.9)
+imputation: proposed beats kNN in 31 of 31; median reduction 41% (range 24-66%)
+copy-number term changes MAE by at most 0.0003
+genome-wide loss-minus-neutral contrast change: median over cancers +0.0004, max 0.0017
+CDKN2A: cancers with >=5 loss tumors 31; missing higher with loss in 29; median ratio 7.6
+PTEN: cancers with >=5 loss tumors 24; missing higher with loss in 24; median ratio 4.4
+RB1: cancers with >=5 loss tumors 31; missing higher with loss in 31; median ratio 2.2
+SMAD4: cancers with >=5 loss tumors 31; missing higher with loss in 29; median ratio 2.2

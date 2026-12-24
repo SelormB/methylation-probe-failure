@@ -1,0 +1,10 @@
+== TCGA-STAD: with missingness emission (MNAR)
+EM iterations per tumor chunk [104, 102] (cap 150); final relative log-likelihood change per chunk ['9.0e-07', '6.8e-08']; time 2342s
+        state  median probes/tumor  median missing rate  tumors (>200 probes)  log OR vs neutral
+    deep loss              42.1023               0.2380                   106             3.4619
+         loss           80565.4844               0.0227                   392             0.8654
+      neutral          180008.0625               0.0097                   394             0.0000
+         gain          109537.3438               0.0054                   394            -0.5894
+amplification           11428.7080               0.0013                   371            -2.0476
+Validation vs SNP6 copy number: loss sensitivity 0.773, specificity 0.824; gain sensitivity 0.878; per-tumor correlation of posterior intensity shift with SNP6 log2 ratio: median 0.548 (IQR 0.283-0.729)
+

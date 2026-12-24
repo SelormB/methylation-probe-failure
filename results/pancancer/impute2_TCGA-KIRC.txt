@@ -1,0 +1,21 @@
+== TCGA-KIRC: stage 2 imputation
+tumors 317, probes 408791, real missing 1.314%
+masked for validation: 3,227,660 cells (lowest-5% intensity, p = 0.5)
+copy-number shift gamma (M-value; rows type II, type I; cols deep loss, loss, neutral, gain, amplification):
+[[-0.129  0.014  0.002 -0.003 -0.01 ]
+ [-0.07  -0.004  0.001 -0.002  0.01 ]]
+
+Masked-value validation (beta scale):
+                       method   rmse    mae    bias  mae_deep loss  bias_deep loss  mae_loss  bias_loss  mae_neutral  bias_neutral  mae_gain  bias_gain  mae_amplification  bias_amplification
+                   probe mean 0.1010 0.0555  0.0163         0.0793          0.0265    0.0564     0.0146       0.0543        0.0157    0.0556     0.0171             0.0570              0.0180
+             k-nearest tumors 0.0929 0.0512  0.0155         0.0731          0.0239    0.0513     0.0134       0.0500        0.0148    0.0514     0.0165             0.0533              0.0176
+            neighbouring CpGs 0.1851 0.1024 -0.0074         0.1062          0.0100    0.1015    -0.0070       0.1023       -0.0078    0.1022    -0.0080             0.1048             -0.0061
+                raw IDAT beta 0.0835 0.0674 -0.0133         0.0555         -0.0100    0.0672    -0.0085       0.0677       -0.0107    0.0686    -0.0177             0.0631             -0.0155
+     proposed, no copy number 0.0535 0.0334  0.0120         0.0457          0.0207    0.0334     0.0137       0.0328        0.0126    0.0340     0.0106             0.0335              0.0117
+proposed (copy number + IDAT) 0.0535 0.0334  0.0120         0.0440          0.0167    0.0335     0.0141       0.0328        0.0126    0.0340     0.0105             0.0334              0.0114
+
+Real missing values, downstream:
+  missing rate in loss regions: median 1.960%
+  loss-minus-neutral mean beta, complete case: median +0.0250; with imputation: median +0.0255; median per-tumor change +0.0000 (IQR -0.0006 to +0.0013)
+  CDKN2A (chr9:21.97-22.00 Mb, 5 probes): tumors with loss there 33 of 317; missing share in those tumors 1.82% vs others 0.85%
+  CDKN2A mean beta in loss tumors: complete case 0.1288, imputed 0.1316
