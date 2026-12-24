@@ -61,6 +61,8 @@ TCGA's processed Illumina 450K methylation data (SeSAMe beta values from the GDC
 
 ## Data
 
+Raw files are too large for GitHub (about 225 GB) but all are open access. **`data/gdc_manifest.csv` lists every tumor and the exact GDC file IDs and download links used; `python3 scripts/download_gdc.py` re-downloads them.** See [`data/README.md`](data/README.md).
+
 Open access through the NCI Genomic Data Commons (TCGA-HNSC, TCGA-LUSC), primary tumors, one aliquot per patient with all four files:
 
 | File | Use |
